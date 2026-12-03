@@ -229,6 +229,8 @@ def discover_sources(cwd: Path, config_path: Path | None = None) -> dict[str, An
             sub = workspace_root / subdir_name
             if sub.is_dir():
                 for child in sorted(sub.iterdir()):
+                    if child.name.startswith("."):
+                        continue
                     if child.is_dir() and (child / "platform.consumer.yaml").is_file() and (child / "parts").is_dir():
                         cr = child.resolve()
                         if cr not in cad_repos:
