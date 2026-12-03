@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Cross-project Agent Memory SQLite + FTS5 engine (L0/L1/L2 architecture).
 
+Inspired by Arjun Kumar / Hatchery's "The Bitter Lesson for Agent Memory":
+https://hatchery.build/blog/the-bitter-lesson-for-agent-memory
+
 Deterministic, zero-LLM derived SQLite index over lossless files on disk:
   - Markdown notes / knowledge bases  -> docs_sections (+ docs_sections_fts, doc_links)
   - Optional CAD/3D-printing repos    -> parts, print_evidence (+ print_evidence_fts), sends

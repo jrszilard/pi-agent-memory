@@ -2,7 +2,7 @@
 
 **A deterministic, zero-LLM L0/L1/L2 SQLite + FTS5 memory extension for [Pi](https://github.com/earendil-works/pi).**
 
-Keep plain-text files in Git (Markdown decisions/notes, structured YAML/CSV/JSONL records, and Pi session logs) as your **lossless L2 source of truth**, and let a fast, disposable local SQLite + FTS5 database serve as your **L1 search index**. No vector database, no background embedding API calls, no proprietary cloud memory store.
+Inspired by Arjun Kumar's [*"The Bitter Lesson for Agent Memory"*](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) at [Hatchery](https://hatchery.build/). Keep plain-text files in Git (Markdown decisions/notes, structured YAML/CSV/JSONL records, and Pi session logs) as your **lossless L2 source of truth**, and let a fast, disposable local SQLite + FTS5 database serve as your **L1 search index**. No vector database, no background embedding API calls, no proprietary cloud memory store.
 
 ## Why L0 / L1 / L2?
 
@@ -95,6 +95,12 @@ npm run test:pi
 # Public-release hygiene check (allowlisted paths + secret/path/binary scan)
 npm run check:release
 ```
+
+## Credits & Inspiration
+
+The L0/L1/L2 tiered memory design — lossless plain-text source of truth, disposable queryable database index, thin hot-cache summaries, and query-time compression instead of lossy write-time summarization — is directly inspired by **Arjun Kumar** and **Hatchery**:
+
+- [The Bitter Lesson for Agent Memory — Hatchery](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)
 
 ## License
 
