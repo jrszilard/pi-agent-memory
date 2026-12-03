@@ -1,0 +1,16 @@
+# Deny by default: this public repository contains code, documentation, and synthetic tests only.
+*
+!/.gitignore
+!/README.md
+!/SECURITY.md
+!/LICENSE
+!/package.json
+!/scripts/
+!/scripts/check-release.py
+!/tests/
+!/tests/*.mjs
+!/extensions/
+!/extensions/agent-memory/
+!/extensions/agent-memory/index.ts
+!/extensions/agent-memory/memory-helper.mjs
+!/extensions/agent-memory/memory_engine.py

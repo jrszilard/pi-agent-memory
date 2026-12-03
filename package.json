@@ -1,0 +1,50 @@
+{
+  "name": "pi-agent-memory",
+  "version": "0.1.0",
+  "description": "Deterministic L0/L1/L2 SQLite + FTS5 agent memory extension for Pi over local Markdown notes, structured CAD/hardware records, and stripped Pi session logs",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "agent-memory",
+    "sqlite",
+    "fts5"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/agent-memory/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-ai": {
+      "optional": true
+    },
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-tui": {
+      "optional": true
+    }
+  },
+  "files": [
+    "extensions/agent-memory/index.ts",
+    "extensions/agent-memory/memory-helper.mjs",
+    "extensions/agent-memory/memory_engine.py",
+    "SECURITY.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "PI_OFFLINE=1 node --disable-warning=ExperimentalWarning --import ./tests/isolate.mjs --test tests/*.test.mjs",
+    "test:pi": "PI_OFFLINE=1 node --disable-warning=ExperimentalWarning --import ./tests/isolate.mjs --test tests/*.pi.mjs",
+    "check:release": "python3 scripts/check-release.py"
+  }
+}
