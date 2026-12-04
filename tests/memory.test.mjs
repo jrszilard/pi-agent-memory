@@ -177,6 +177,15 @@ test('syncs KB + structured hardware evidence + stripped Pi JSONL with byte-offs
     assert.equal(searchRes.data.docs.length, 1);
     assert.match(formatSearchText(searchRes.data), /Core One PETG snap clearance/);
 
+    // Explicit boolean keywords (OR / AND / NOT / NEAR) and hyphenated terms must never cause FTS5 syntax errors
+    const orRes = memorySearch(
+      { query: 'snap OR nonexistent-term OR VLAN 30 OR Wi-Fi NOT missing NEAR edge' },
+      { ...opts, noSync: true },
+    );
+    assert.equal(orRes.ok, true, orRes.error);
+    assert.ok(orRes.data.evidence.length >= 1);
+    assert.ok(orRes.data.docs.length >= 1);
+
     // Historical toggle reveals both legacy evidence and superseded doc
     const histDocs = memorySearch({ query: 'snap', scope: 'docs', include_historical: true }, { ...opts, noSync: true });
     assert.equal(histDocs.data.docs.length, 2);

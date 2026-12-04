@@ -1384,8 +1384,12 @@ def open_readonly(db_path: Path) -> sqlite3.Connection:
     return conn
 
 
+_FTS_BOOL_OPS = {"AND", "OR", "NOT", "NEAR"}
+
+
 def _sanitize_fts(raw: str, *, mode: str = "and") -> str:
     tokens: list[str] = []
+    explicit_or = False
     for m in re.finditer(r'"([^"]+)"|([A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*)', raw.strip()):
         if m.group(1):
             phrase = re.sub(r'["*]+', " ", m.group(1)).strip()
@@ -1393,10 +1397,17 @@ def _sanitize_fts(raw: str, *, mode: str = "and") -> str:
                 tokens.append(f'"{phrase}"')
         elif m.group(2):
             tok = m.group(2)
-            tokens.append(f'"{tok}"' if ("-" in tok or "." in tok) else tok)
+            # Treat uppercase FTS5 boolean keywords as intent/separators rather than raw tokens
+            # (raw unquoted `AND OR` crashes SQLite FTS5 with a syntax error).
+            if tok in _FTS_BOOL_OPS:
+                if tok == "OR":
+                    explicit_or = True
+                continue
+            tokens.append(f'"{tok}"')
     if not tokens:
         return ""
-    return (" AND " if mode == "and" else " OR ").join(tokens)
+    joiner = " OR " if (mode == "or" or explicit_or) else " AND "
+    return joiner.join(tokens)
 
 
 def run_readonly_sql(db_path: Path, sql: str, *, limit: int = 50) -> dict[str, Any]:
